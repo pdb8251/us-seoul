@@ -790,6 +790,48 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:360px){#appShell header.archive-header{padding:7px 8px;gap:4px}#appShell header .brand strong{font-size:18px}#appShell .work-nav .icon-tab{width:28px}#accountTools #add{font-size:10px;padding:7px 6px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .signal:not(.label-visible) .pin-label{display:none}
+</style><style>/* Record management and cumulative multi-photo selection */
+.record-actions{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 2px;align-items:center}
+.record-actions button{flex:1 1 auto;min-height:32px;white-space:nowrap;border:1px solid #d4cec3;border-radius:4px;font:700 11px var(--korean);padding:6px 8px;text-align:center;background:transparent;color:var(--ink)}
+.record-actions button:hover{border-color:var(--red);color:var(--red)}
+.record-actions .record-delete{color:#a82926;border-color:#d6bcb7}
+.location-pop .record-actions{margin:8px 0 3px}
+.location-pop .record-actions button{width:auto;flex:1 1 0;margin:0;background:#faf7ef;color:var(--ink);padding:7px;font-size:11px;border:1px solid var(--rule)}
+.location-pop .record-actions .record-delete{color:var(--red);border-color:#d6bcb7}
+.location-pop>button{margin-top:7px}
+.story-photo-count{font:11px var(--mono);color:var(--muted);margin:10px 0 5px}
+.story-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 11px}
+.story-thumbs button{padding:0;aspect-ratio:1.26;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:#e8e2d6}
+.story-thumbs button:hover{outline:1px solid var(--red);outline-offset:1px}
+.story-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-upload-label{display:flex!important;justify-content:space-between;align-items:center;gap:8px;font-weight:700;position:relative}
+.photo-upload-label #photos{position:absolute!important;width:1px!important;height:1px!important;opacity:0;overflow:hidden;padding:0!important;margin:0!important;pointer-events:none}
+#photoDraftCount{font:12px var(--mono);color:var(--red)}
+#chooseMorePhotos{display:block;width:100%;min-height:44px;text-align:center;border:1px dashed #bfb5a5;border-radius:5px;padding:10px;margin:6px 0;background:#f7f3e9;color:var(--ink);font:700 13px var(--korean)}
+#chooseMorePhotos:disabled{opacity:.55;cursor:not-allowed}
+.photo-upload-hint{display:block;line-height:1.65;font:11px/1.7 var(--korean);color:var(--muted)}
+#photoDraftMessage{font:12px/1.5 var(--korean);color:#8b342b;margin:8px 0;min-height:0;overflow-wrap:anywhere}
+#photoExisting.photo-group,#photoDraft.photo-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0;padding:0}
+#photoExisting.photo-group:empty,#photoDraft.photo-group:empty{display:none}
+#photoExisting.photo-group figure,#photoDraft.photo-group figure{position:relative;margin:0;width:auto;min-width:0;border-radius:4px;overflow:hidden;background:#e9e4d8;border:1px solid var(--rule)}
+#photoExisting.photo-group img,#photoDraft.photo-group img{display:block;width:100%;height:92px;object-fit:cover}
+#photoExisting.photo-group figcaption,#photoDraft.photo-group figcaption{font:10px/1.5 var(--korean);padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+#photoExisting .draft-remove,#photoDraft .draft-remove{position:absolute;right:4px;top:4px;width:27px;height:27px;min-width:27px;padding:0;border-radius:50%;border:1px solid #e9e4d8;color:#fff;background:#201b17c9;display:grid;place-items:center;font:18px var(--sans)}
+#photoEditHint{display:block;color:var(--muted);line-height:1.6;margin:8px 0}
+.preview-error{min-height:100px}
+#locationPickBanner{position:absolute;z-index:13;left:50%;bottom:22px;transform:translateX(-50%);background:#faf7ef;border:1px solid var(--red);border-radius:6px;box-shadow:0 3px 12px #201c1633;display:flex;align-items:center;gap:9px;max-width:calc(100% - 28px);padding:10px 12px;font:12px var(--korean);pointer-events:auto}
+#locationPickBanner button{border:1px solid var(--rule);padding:6px 9px;border-radius:3px;white-space:nowrap}
+#photoViewer{width:min(840px,94vw);max-height:90dvh;padding:0;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+.viewer-head{padding:12px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--rule)}
+.viewer-head strong{display:block;font:700 15px var(--korean);word-break:break-word}
+#viewerCount{font:11px var(--mono);color:var(--muted)}
+#viewerClose{font:24px var(--sans);width:36px;height:36px;flex-shrink:0}
+.viewer-body{display:flex;align-items:center;justify-content:center;position:relative;background:#eae5db;min-height:150px}
+#viewerImage{display:block;width:100%;max-height:72dvh;object-fit:contain}
+#viewerPrev,#viewerNext{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:46px;display:grid;place-items:center;background:#faf7efee;border:1px solid var(--rule);border-radius:5px;color:var(--ink);font:27px var(--sans);box-shadow:0 2px 8px #0002}
+#viewerPrev{left:10px}#viewerNext{right:10px}
+.record details img[role=button]{cursor:zoom-in}
+@media(max-width:720px){.story-thumbs{grid-template-columns:repeat(6,minmax(0,1fr));max-width:520px}.story-thumbs button{aspect-ratio:1}.record-actions button{min-height:39px;font-size:12px}.story-panel .record-actions{max-width:360px}.photo-upload-hint{font-size:11px}#locationPickBanner{bottom:12px;width:max-content;max-width:calc(100% - 70px);font-size:11px}.viewer-head strong{font-size:13px}}
 </style><body><section id="authGate"><div class="auth-card"><h1>US /<br>SEOUL<em>.</em></h1><small>URBAN ATELIER · 우리의 서울 데이트 아카이브</small><h2>PRIVATE CONNECTION</h2><p>우리 둘만의 공간에 접속하세요.</p><form id="loginForm"><label class="remember"><input type="checkbox" id="rememberLogin">이 기기에서 로그인 유지</label><button id="googleLogin" type="button" class="google-login" disabled><span class="google-g" aria-hidden="true">G</span>Google 계정으로 계속하기</button><p class="auth-note">처음 Google 계정을 연결할 때는 기존 이메일로 로그인한 뒤 Google 연동을 선택하세요.</p><div class="auth-divider">이메일로 로그인</div><label for="loginEmail">이메일</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="이메일 주소"><label for="loginPassword">비밀번호</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="비밀번호"><button id="loginButton" type="submit" class="red" disabled>연결 중…</button><p id="authError" class="auth-error" role="status" aria-live="polite"></p></form><button id="retryAuth" hidden class="red" type="button">다시 연결</button><button id="authSignout" hidden type="button" style="padding:10px 0">다른 계정으로 로그인</button><small>등록된 계정만 이용할 수 있는 비공개 아카이브입니다.</small></div></section><div id="appShell" hidden>
 
 <header class="archive-header">
@@ -814,7 +856,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 <main id="atelierMain" data-view="map"><section class="atelier-center">
 <div id="mapview">
   <div class="map-stage">
-    <div class="mapframe"><div id="map" aria-label="서울 지도"></div></div>
+    <div class="mapframe"><div id="map" aria-label="서울 지도"></div></div><div id="locationPickBanner" hidden role="status"><span id="locationPickText">지도에서 새 위치를 선택하세요.</span><button type="button" id="cancelLocationPick">취소</button></div>
     <aside class="region-intro">
       <div class="region-breadcrumb"><button id="home" title="서울 전체 지도"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>서울 지도</span></button><span id="crumbDivider">›</span><span id="crumbRegion">서울 전체</span></div>
       <h2 id="districtTitle">서울</h2><div class="district-en" id="districtEnglish">SEOUL</div>
@@ -839,8 +881,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 </div><div id="other"></div></section></main>
 <div class="sync-footer"><small id="syncMessage" role="status" aria-live="polite"></small></div>
 <dialog id="archiveDetailDialog" aria-label="장소 및 데이트 기록"><div class="detail-dialog-head"><strong>OUR STORY</strong><button id="closeArchiveDetail" type="button" title="닫기" aria-label="기록 상세 닫기"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div id="detail"></div></dialog>
-</div><dialog id="editor"><form id="form"><h2 id="memoryEditorTitle">NEW MEMORY<em>.</em></h2><div id="memoryPlaceContext" hidden></div><label>자치구<select id="district" required></select></label><label>동<input id="dong" placeholder="성수동"></label><label>장소 또는 주소<input id="place" required maxlength="240" placeholder="검색한 장소 이름"></label><label>날짜<input id="date" type="date" required></label><label>방문 시간<input id="visitTime" type="time"></label><label>유형<select id="category"></select></label><label>상태<select id="kind"><option value="visit">방문 완료</option><option value="wish">방문 예정</option><option value="booked">예약 완료</option></select></label><label>작성자<input id="author" maxlength="80"></label><label>우리의 이야기<textarea id="memo" rows="4" maxlength="10000" placeholder="이 장소에서 함께한 순간을 남겨보세요."></textarea></label><label>사진 업로드<input id="photos" type="file" multiple accept="image/*"></label><small>기록당 최대 6장 · 공유용 JPEG 자동 압축 · 원본은 별도 보관</small><small id="photoDraftCount" aria-live="polite">사진 0 / 6장</small><div id="photoExisting"></div><div id="photoDraft"></div><p id="saveError" role="alert"></p><small id="coord"></small><div class="tools"><button type="button" id="cancel">취소</button><button type="submit" id="saveRecord" class="red">저장</button></div></form></dialog><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script>
-const $=id=>document.getElementById(id),names='종로구 중구 용산구 성동구 광진구 동대문구 중랑구 성북구 강북구 도봉구 노원구 은평구 서대문구 마포구 양천구 강서구 구로구 금천구 영등포구 동작구 관악구 서초구 강남구 송파구 강동구'.split(' ');names.forEach(n=>$('district').add(new Option(n,n)));let records=[],selected='',point=null,editing=null,view='map',map,placing=false,geo,markers=[];const status=t=>$('status').textContent=t;function node(tag,t,parent){let e=document.createElement(tag);e.textContent=t;parent.append(e);return e}function choose(n){if(!authorized)return;clearPlaceFocus();selected=n;contactRecordId=null;render();fitDistrict(n);}function renderDetailPanel(){if(!authorized)return;let d=$('detail');d.replaceChildren();if(view==='map'&&searchFocus){renderLocationJournal(d,searchFocus)}else{node('h2',selected||'우리의 서울.',d);let rs=archiveRegionRecords();node('small',rs.length+'개의 기록 · 사진 '+rs.reduce((a,r)=>a+r.photos.length,0)+'장',d);if(!rs.length)node('p','아직 기록이 없습니다. 장소를 검색하거나 지도에서 위치를 선택해 추억을 남겨보세요.',d).className='archive-empty';rs.forEach(r=>card(r,d));}}function render(){if(!authorized)return;let visited=[...new Set(records.filter(isVisit).map(r=>r.district))];$('count').textContent=String(visited.length).padStart(2,'0')+' / 25';renderDetailPanel();renderFilterSummary();if(map&&map.getLayer('gu-fill')){map.setPaintProperty('gu-fill','fill-color',['case',['==',['get','name'],selected],'#eae2d5',['in',['get','name'],['literal',visited]],'#edd4ce','#f4f1eb']);}if(map&&map.isStyleLoaded()){markers.forEach(m=>m.remove());markers=[];filtered().filter(r=>r.point).forEach(r=>{let e=document.createElement('div');e.className='signal '+(isVisit(r)?'has-memory':r.kind==='booked'?'booked':'wish');e.title=r.place+(r.photos.length?' · 사진 '+r.photos.length+'장':' · 기억 기록');e.dataset.district=r.district;e.classList.toggle('label-visible',map.getZoom()>=11.8&&(!selected||selected===r.district));if(!atlasMode){const label=document.createElement('span');label.className='pin-label';label.textContent=r.place;e.append(label)}if(atlasMode&&r.photos.length){e.classList.add('photo');let im=document.createElement('img');im.src=r.photos[0];e.append(im)}let m=new maplibregl.Marker({element:e}).setLngLat(r.point).addTo(map);m.getElement().setAttribute('role','button');m.getElement().tabIndex=0;m.getElement().setAttribute('aria-label',r.place+' 추억 보기');m.getElement().onclick=e=>{e.stopPropagation();activateRecordPin(r,true)};m.getElement().onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();activateRecordPin(r,true)}};markers.push(m)})}refreshExtras();drawTimeline();renderAtelier();if(searchMarker)decorateArchivePin(searchMarker.getElement());if(view!=='map')show(view)}function card(r,p){let a=node('article','',p);a.className='record';a.dataset.recordId=r.id;let dt=node('small',r.date+' '+(r.time||'')+' · '+r.district+' '+r.dong,a);node('h3',r.place,a);node('small',[r.category||'기타',isVisit(r)?'방문 완료':r.kind==='booked'?'예약 완료':'방문 예정',r.author||''].filter(Boolean).join(' · '),a);if(!r.point)node('small','지도 위치 미등록',a).className='record-location-note';renderRecordPreview(r,a);let details=node('details','',a);node('summary','기록 보기',details);node('p',r.memo,details);r.photos.forEach((src,i)=>{let im=node('img','',details);im.src=src;im.alt=r.place+' 사진 '+(i+1);im.loading='lazy'});let link=node('a','네이버 지도 ↗',details);link.href='https://map.naver.com/p/search/'+encodeURIComponent(r.district+' '+r.place);link.target='_blank';link.rel='noopener';let t=node('div','',details);t.className='tools';const locateButton=node('button',r.point?'지도에서 보기':'지도 위치 연결',t);locateButton.type='button';locateButton.onclick=()=>r.point?activateRecordPin(r):beginAttachRecordLocation(r);node('button','수정',t).onclick=()=>openRecordEditor(r);node('button','삭제',t).onclick=async()=>{if(!confirm('이 기록을 모든 기기에서 삭제할까요?'))return;try{await mutation(()=>fire.deleteDoc(fire.doc(cloud,'records',r.id)));setSync('삭제 완료')}catch(e){alert(humanError(e))}}}function show(v){if($('archiveDetailDialog').open)$('archiveDetailDialog').close();if(v==='route'){routeMode=true;v='map';$('route').style.color='#c92b28';refreshExtras();drawTimeline()}view=v;$('atelierMain').dataset.view=v;document.querySelectorAll('nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('mapview').style.display=v==='map'?'block':'none';$('menuToggle').classList.toggle('active',!['map','collection','timeline'].includes(v));let o=$('other');o.style.display=v==='map'?'none':'block';if(v==='map'){renderDetailPanel();requestAnimationFrame(()=>{map?.resize();renderAtelier()});return}o.replaceChildren();node('h2',v.toUpperCase()+'.',o);if(['passport','year','capsule','share'].includes(v)){extraView(v,o);return}if(v==='index'){[['기록된 자치구',new Set(records.filter(isVisit).map(r=>r.district)).size+' / 25'],['데이트 기록',records.filter(isVisit).length],['사진',records.reduce((s,r)=>s+r.photos.length,0)]].forEach(([k,n])=>{let a=node('div','',o);a.className='record';node('small',k,a);node('h2',n,a)})}else{let rs=v==='timeline'?[...records].sort((a,b)=>b.date.localeCompare(a.date)):records;rs.forEach(r=>card(r,o));if(!rs.length)node('p','아직 기록이 없습니다.',o)}}function openRecordEditor(r){if(!authorized||!onlineReady){alert('서버 연결을 확인하세요.');return}editing=r||null;retainedPhotos=[...(r?.photos||[])];renderExistingPhotos();$('saveError').textContent='';$('form').reset();resetPhotoDraft();setMemoryContext(r||null);$('visitTime').value=r?.time||'';$('district').value=r?.district||selected||names[0];$('dong').value=r?.dong||'';$('place').value=r?.place||'';$('memo').value=r?.memo||'';$('category').value=r?.category||'기타';$('kind').value=r?.kind||'visit';$('author').value=r?.author||'';$('date').value=r?.date||new Date().toLocaleDateString('en-CA');if(!$('date').value)$('date').value=new Date().toISOString().slice(0,10);if(r)point=r.point||null;$('coord').textContent=point?'선택 좌표: '+point.map(x=>x.toFixed(5)).join(', '):'좌표 미선택';$('editor').showModal()}$('add').onclick=()=>{if(view==='map'&&searchFocus?.point){openSearchRecord(searchFocus)}else{point=null;openRecordEditor()}};$('cancel').onclick=()=>{if(!busy){$('editor').close();point=null;editing=null;retainedPhotos=[]}};$('form').onsubmit=async e=>{e.preventDefault();$('saveError').textContent='';let session=epoch;try{await mutation(async()=>{let files=[...$('photos').files];if(retainedPhotos.length+files.length>6)throw Error('기록 한 건에 사진은 최대 6장까지 저장할 수 있습니다.');let photos=[...retainedPhotos];for(let f of files)photos.push(await compressPhoto(f));if(session!==epoch)throw Error('로그인 세션이 변경되었습니다.');let r=normalizeRecord({id:editing?.id||crypto.randomUUID(),district:$('district').value,dong:$('dong').value,place:$('place').value.trim(),date:$('date').value,time:$('visitTime').value,memo:$('memo').value,point,category:$('category').value,kind:$('kind').value,author:$('author').value,photos});await saveOne(r);if(session!==epoch)return;$('editor').close();point=null;editing=null;retainedPhotos=[];selected=r.district;records=[r,...records.filter(old=>old.id!==r.id)];resetMapFilters(false);const prior=searchFocus;closeSearch(false);searchFocus=locationFromRecord(r);if(prior?.point&&r.point&&locationDistance(prior.point,r.point)<15&&prior.place===r.place&&prior.address)searchFocus.address=prior.address;galleryIndex=0;galleryKey='';if(view!=='map')show('map');if(r.point){map?.easeTo({center:r.point,zoom:Math.max(map.getZoom(),15),duration:searchDur()});searchUpdateMarker()}render();setSync(r.photos.length?'기록 저장 완료 · 사진 '+r.photos.length+'장 반영':'기록 저장 완료')})}catch(e){$('saveError').textContent=humanError(e)}};
+<dialog id="photoViewer" aria-label="기록 사진 크게 보기"><div class="viewer-head"><div><strong id="viewerTitle">기록 사진</strong><span id="viewerCount"></span></div><button id="viewerClose" type="button" aria-label="사진 닫기">×</button></div><div class="viewer-body"><img id="viewerImage" alt="등록된 사진"><button id="viewerPrev" type="button" aria-label="이전 사진">‹</button><button id="viewerNext" type="button" aria-label="다음 사진">›</button></div></dialog></div><dialog id="editor"><form id="form"><h2 id="memoryEditorTitle">NEW MEMORY<em>.</em></h2><div id="memoryPlaceContext" hidden></div><label>자치구<select id="district" required></select></label><label>동<input id="dong" placeholder="성수동"></label><label>장소 또는 주소<input id="place" required maxlength="240" placeholder="검색한 장소 이름"></label><label>날짜<input id="date" type="date" required></label><label>방문 시간<input id="visitTime" type="time"></label><label>유형<select id="category"></select></label><label>상태<select id="kind"><option value="visit">방문 완료</option><option value="wish">방문 예정</option><option value="booked">예약 완료</option></select></label><label>작성자<input id="author" maxlength="80"></label><label>우리의 이야기<textarea id="memo" rows="4" maxlength="10000" placeholder="이 장소에서 함께한 순간을 남겨보세요."></textarea></label><label class="photo-upload-label">사진 업로드 <span id="photoDraftCount" role="status" aria-live="polite">사진 0 / 6장</span><input id="photos" type="file" multiple accept="image/*"></label><button id="chooseMorePhotos" type="button" class="photo-add-more">＋ 사진 선택 / 추가</button><small class="photo-upload-hint">여러 장을 함께 선택하거나 한 장씩 반복 추가할 수 있어요. 기존 사진 포함 최대 6장 · 공유용 JPEG 자동 압축</small><p id="photoDraftMessage" role="status" aria-live="polite"></p><div class="photo-group" id="photoExisting"></div><div class="photo-group" id="photoDraft"></div><small id="photoEditHint" hidden>사진을 삭제·추가한 뒤 변경 내용 저장을 누르면 반영됩니다.</small><p id="saveError" role="alert"></p><small id="coord"></small><div class="tools"><button type="button" id="cancel">취소</button><button type="submit" id="saveRecord" class="red">저장</button></div></form></dialog><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><script>
+const $=id=>document.getElementById(id),names='종로구 중구 용산구 성동구 광진구 동대문구 중랑구 성북구 강북구 도봉구 노원구 은평구 서대문구 마포구 양천구 강서구 구로구 금천구 영등포구 동작구 관악구 서초구 강남구 송파구 강동구'.split(' ');names.forEach(n=>$('district').add(new Option(n,n)));let records=[],selected='',point=null,editing=null,view='map',map,placing=false,geo,markers=[];const status=t=>$('status').textContent=t;function node(tag,t,parent){let e=document.createElement(tag);e.textContent=t;parent.append(e);return e}function choose(n){if(!authorized)return;clearPlaceFocus();selected=n;contactRecordId=null;render();fitDistrict(n);}function renderDetailPanel(){if(!authorized)return;let d=$('detail');d.replaceChildren();if(view==='map'&&searchFocus){renderLocationJournal(d,searchFocus)}else{node('h2',selected||'우리의 서울.',d);let rs=archiveRegionRecords();node('small',rs.length+'개의 기록 · 사진 '+rs.reduce((a,r)=>a+r.photos.length,0)+'장',d);if(!rs.length)node('p','아직 기록이 없습니다. 장소를 검색하거나 지도에서 위치를 선택해 추억을 남겨보세요.',d).className='archive-empty';rs.forEach(r=>card(r,d));}}function render(){if(!authorized)return;let visited=[...new Set(records.filter(isVisit).map(r=>r.district))];$('count').textContent=String(visited.length).padStart(2,'0')+' / 25';renderDetailPanel();renderFilterSummary();if(map&&map.getLayer('gu-fill')){map.setPaintProperty('gu-fill','fill-color',['case',['==',['get','name'],selected],'#eae2d5',['in',['get','name'],['literal',visited]],'#edd4ce','#f4f1eb']);}if(map&&map.isStyleLoaded()){markers.forEach(m=>m.remove());markers=[];filtered().filter(r=>r.point).forEach(r=>{let e=document.createElement('div');e.className='signal '+(isVisit(r)?'has-memory':r.kind==='booked'?'booked':'wish');e.title=r.place+(r.photos.length?' · 사진 '+r.photos.length+'장':' · 기억 기록');e.dataset.district=r.district;e.classList.toggle('label-visible',map.getZoom()>=11.8&&(!selected||selected===r.district));if(!atlasMode){const label=document.createElement('span');label.className='pin-label';label.textContent=r.place;e.append(label)}if(atlasMode&&r.photos.length){e.classList.add('photo');let im=document.createElement('img');im.src=r.photos[0];e.append(im)}let m=new maplibregl.Marker({element:e}).setLngLat(r.point).addTo(map);m.getElement().setAttribute('role','button');m.getElement().tabIndex=0;m.getElement().setAttribute('aria-label',r.place+' 추억 보기');m.getElement().onclick=e=>{e.stopPropagation();activateRecordPin(r,true)};m.getElement().onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();activateRecordPin(r,true)}};markers.push(m)})}refreshExtras();drawTimeline();renderAtelier();if($('photoViewer').open)renderPhotoViewer();if(searchMarker)decorateArchivePin(searchMarker.getElement());if(view!=='map')show(view)}function card(r,p){let a=node('article','',p);a.className='record';a.dataset.recordId=r.id;let dt=node('small',r.date+' '+(r.time||'')+' · '+r.district+' '+r.dong,a);node('h3',r.place,a);node('small',[r.category||'기타',isVisit(r)?'방문 완료':r.kind==='booked'?'예약 완료':'방문 예정',r.author||''].filter(Boolean).join(' · '),a);if(!r.point)node('small','지도 위치 미등록',a).className='record-location-note';renderRecordPreview(r,a);let details=node('details','',a);node('summary','기록 보기',details);node('p',r.memo,details);r.photos.forEach((src,i)=>{let im=node('img','',details);im.src=src;im.alt=r.place+' 사진 '+(i+1);im.loading='lazy';im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label',r.place+' 사진 '+(i+1)+' 크게 보기');im.onclick=()=>openPhotoViewer(r,i);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhotoViewer(r,i)}}});let link=node('a','네이버 지도 ↗',details);link.href='https://map.naver.com/p/search/'+encodeURIComponent(r.district+' '+r.place);link.target='_blank';link.rel='noopener';let t=node('div','',details);t.className='tools';const locateButton=node('button',r.point?'지도에서 보기':'지도 위치 연결',t);locateButton.type='button';locateButton.onclick=()=>r.point?activateRecordPin(r):beginAttachRecordLocation(r);addRecordActions(r,a)}function show(v){if($('archiveDetailDialog').open)$('archiveDetailDialog').close();if(v==='route'){routeMode=true;v='map';$('route').style.color='#c92b28';refreshExtras();drawTimeline()}view=v;$('atelierMain').dataset.view=v;document.querySelectorAll('nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('mapview').style.display=v==='map'?'block':'none';$('menuToggle').classList.toggle('active',!['map','collection','timeline'].includes(v));let o=$('other');o.style.display=v==='map'?'none':'block';if(v==='map'){renderDetailPanel();requestAnimationFrame(()=>{map?.resize();renderAtelier()});return}o.replaceChildren();node('h2',v.toUpperCase()+'.',o);if(['passport','year','capsule','share'].includes(v)){extraView(v,o);return}if(v==='index'){[['기록된 자치구',new Set(records.filter(isVisit).map(r=>r.district)).size+' / 25'],['데이트 기록',records.filter(isVisit).length],['사진',records.reduce((s,r)=>s+r.photos.length,0)]].forEach(([k,n])=>{let a=node('div','',o);a.className='record';node('small',k,a);node('h2',n,a)})}else{let rs=v==='timeline'?[...records].sort((a,b)=>b.date.localeCompare(a.date)):records;rs.forEach(r=>card(r,o));if(!rs.length)node('p','아직 기록이 없습니다.',o)}}function openRecordEditor(r){if(!authorized||!onlineReady){alert('서버 연결을 확인하세요.');return}if(busy)return;editing=r||null;$('form').reset();resetPhotoDraft();retainedPhotos=[...(r?.photos||[])];$('photoDraftMessage').textContent='';$('saveError').textContent='';$('photoEditHint').hidden=!r;const heading=$('memoryEditorTitle');heading.textContent=r?'EDIT MEMORY':'NEW MEMORY';node('em','.',heading);$('saveRecord').textContent=r?'변경 내용 저장':'기록 저장';renderExistingPhotos();setMemoryContext(r||null);$('visitTime').value=r?.time||'';$('district').value=r?.district||selected||names[0];$('dong').value=r?.dong||'';$('place').value=r?.place||'';$('memo').value=r?.memo||'';$('category').value=r?.category||'기타';$('kind').value=r?.kind||'visit';$('author').value=r?.author||'';$('date').value=r?.date||new Date().toLocaleDateString('en-CA');if(!$('date').value)$('date').value=new Date().toISOString().slice(0,10);if(r)point=r.point?[...r.point]:null;$('coord').textContent=point?'선택 좌표: '+point.map(x=>x.toFixed(5)).join(', '):'좌표 미선택';$('editor').showModal()}$('add').onclick=()=>{if(view==='map'&&searchFocus?.point){openSearchRecord(searchFocus)}else{point=null;openRecordEditor()}};$('cancel').onclick=()=>{if(!busy){$('editor').close();point=null;editing=null;retainedPhotos=[]}};$('form').onsubmit=async e=>{e.preventDefault();$('saveError').textContent='';let session=epoch;try{await mutation(async()=>{let files=[...draftFiles];if(retainedPhotos.length+files.length>photoLimit)throw Error('기록 한 건에 사진은 최대 6장까지 저장할 수 있습니다.');let photos=[...retainedPhotos];updatePhotoDraftCount();for(let i=0;i<files.length;i++){if(session!==epoch||!authorized)throw Error('로그인 세션이 변경되었습니다.');$('photoDraftMessage').textContent='사진 압축 중 '+(i+1)+' / '+files.length+'장';try{photos.push(await compressPhoto(files[i]))}catch(e){throw Error((files[i].name||'선택한 사진')+': '+humanError(e)+' · 해당 사진을 제거하거나 다른 형식으로 다시 선택해 주세요.')}}if(session!==epoch)throw Error('로그인 세션이 변경되었습니다.');$('photoDraftMessage').textContent='서버에 사진 '+photos.length+'장과 기록을 저장하는 중…';let r=normalizeRecord({id:editing?.id||crypto.randomUUID(),district:$('district').value,dong:$('dong').value,place:$('place').value.trim(),date:$('date').value,time:$('visitTime').value,memo:$('memo').value,point,category:$('category').value,kind:$('kind').value,author:$('author').value,photos});await saveOne(r);if(session!==epoch)return;$('editor').close();point=null;editing=null;retainedPhotos=[];selected=r.district;records=[r,...records.filter(old=>old.id!==r.id)];resetMapFilters(false);const prior=searchFocus;closeSearch(false);searchFocus=locationFromRecord(r);if(prior?.point&&r.point&&locationDistance(prior.point,r.point)<15&&prior.place===r.place&&prior.address)searchFocus.address=prior.address;galleryIndex=0;galleryKey='';if(view!=='map')show('map');if(r.point){map?.easeTo({center:r.point,zoom:Math.max(map.getZoom(),15),duration:searchDur()});searchUpdateMarker()}render();setSync(r.photos.length?'기록 저장 완료 · 사진 '+r.photos.length+'장 반영':'기록 저장 완료')})}catch(e){$('saveError').textContent=humanError(e);$('photoDraftMessage').textContent='저장되지 않았습니다. 선택한 사진은 그대로 유지됩니다.'}finally{updatePhotoDraftCount()}};
 document.querySelectorAll('nav button[data-view]').forEach(b=>b.onclick=()=>{closeMenus();show(b.dataset.view)});$('export').onclick=()=>{if(!authorized)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(records)],{type:'application/json'}));a.download='US_SEOUL_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onclick=()=>$('backup').click();$('backup').onchange=async()=>{let f=$('backup').files[0];$('backup').value='';if(!f)return;try{let arr=JSON.parse(await f.text());await importRecords(arr)}catch(e){alert(humanError(e))}};
 $('home').onclick=()=>{closeSearch(true);selected='';contactRecordId=null;point=null;map?.flyTo({center:[126.978,37.55],zoom:9.7});render()};$('locate').onclick=()=>runPlaceSearch();$('pin').onclick=()=>{if(!authorized||!onlineReady||!map){alert('지도 및 서버 연결을 확인하세요.');return}beginManualLocation('')};async function start(){try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[126.978,37.55],zoom:9.7});map.addControl(new maplibregl.NavigationControl(),'bottom-right');map.on('move',updateConnectionLine);map.on('resize',updateConnectionLine);map.on('error',()=>status('지도 리소스 연결 오류 · 인터넷 연결 확인'));map.on('click',e=>{if(!authorized)return;if(placing){handleManualLocation(e);return}const f=map.getLayer('gu-fill')&&map.queryRenderedFeatures(e.point,{layers:['gu-fill']})[0];const district=searchDistrict([e.lngLat.lng,e.lngLat.lat])||f?.properties?.name;if(district&&(!searchFocus||selected!==district||map.getZoom()<13)){choose(district)}});map.on('zoomend',()=>{markers.forEach(m=>{const el=m.getElement();el.classList.toggle('label-visible',map.getZoom()>=11.8&&(!selected||selected===el.dataset.district))})});map.on('load',async()=>{styleArchiveMap();status('OpenFreeMap / OpenStreetMap · 자치구 경계 연결 중');try{let r=await fetch('https://raw.githubusercontent.com/southkorea/seoul-maps/master/kostat/2013/json/seoul_municipalities_geo_simple.json');if(!r.ok)throw Error();geo=await r.json();if(geo.features.length!==25||!geo.features.every(f=>names.includes(f.properties.name)))throw Error();map.addSource('gu',{type:'geojson',data:geo});map.addLayer({id:'gu-fill',type:'fill',source:'gu',maxzoom:13,paint:{'fill-color':'#f3eee4','fill-opacity':.16}});map.addLayer({id:'gu-line',type:'line',source:'gu',paint:{'line-color':'#888780','line-width':1}});map.addLayer({id:'gu-label',type:'symbol',source:'gu',maxzoom:13,layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':13},paint:{'text-color':'#171717','text-halo-color':'#f4f1eb','text-halo-width':.8}});status('서울 25개 자치구 · 2013 경계 자료');if(searchFocus?.point&&!searchFocus.district){const district=searchDistrict(searchFocus.point);if(district){searchFocus.district=district;selected=district}}}catch{status('기본 지도 연결됨 · 자치구 경계 연결 실패')}render();searchUpdateMarker()})}catch{status('지도 엔진 연결 실패 · 인터넷 연결 확인')}}
 let heatMode=false,routeMode=false,atlasMode=false,replayToken=0;
@@ -895,6 +937,7 @@ async function mutation(fn){
   guard();
   if(busy)throw Error('이전 저장 작업이 끝날 때까지 기다려 주세요.');
   busy=true;
+  updatePhotoDraftCount();updateRecordActionStates();
   $('saveRecord').disabled=true;
   $('add').disabled=true;
   setSync('서버 응답을 기다리는 중입니다.','busy');
@@ -905,13 +948,14 @@ async function mutation(fn){
     throw e;
   }finally{
     busy=false;
+    updatePhotoDraftCount();updateRecordActionStates();
     $('saveRecord').disabled=!authorized||!onlineReady;
     $('add').disabled=!authorized||!onlineReady;
   }
 }
 function clearPrivate(){
   authorized=false;closeSearch(true);searchCache.clear();resetAtelier();onlineReady=false;unlisten?.();unlisten=null;replayToken++;placing=false;
-  records=[];selected='';point=null;editing=null;retainedPhotos=[];
+  records=[];selected='';point=null;editing=null;retainedPhotos=[];closePhotoViewer();
   if($('editor').open)$('editor').close();
   $('form').reset();resetPhotoDraft();setMemoryContext(null);
   $('photoExisting').replaceChildren();$('saveError').textContent='';$('backup').value='';
@@ -998,7 +1042,12 @@ function normalizeRecord(r){
 }
 function renderExistingPhotos(){
   const p=$('photoExisting');p.replaceChildren();
-  retainedPhotos.forEach((src,i)=>{let f=node('figure','',p),im=node('img','',f);im.src=src;im.alt='기존 사진 '+(i+1);let b=node('button','삭제',f);b.type='button';b.onclick=()=>{if(busy)return;retainedPhotos.splice(i,1);renderExistingPhotos()}});updatePhotoDraftCount();
+  retainedPhotos.forEach((src,i)=>{
+    const f=node('figure','',p),im=node('img','',f);im.src=src;im.alt='저장된 사진 '+(i+1);
+    const flag=node('figcaption','기존 사진 '+(i+1),f);
+    const b=node('button','×',f);b.type='button';b.className='draft-remove';b.title='기존 사진 '+(i+1)+' 삭제';b.setAttribute('aria-label',b.title);
+    b.onclick=()=>{if(busy)return;retainedPhotos.splice(i,1);$('photoDraftMessage').textContent='저장할 사진에서 제외했습니다. 변경 내용 저장 시 반영돼요.';renderExistingPhotos();};
+  });updatePhotoDraftCount();
 }
 async function compressPhoto(input){
   if(typeof input==='string'&&(!/^data:image\/(jpeg|png|webp|gif|bmp|heic|heif|avif);base64,/i.test(input)||input.length>45000000))throw Error('가져올 사진 형식 또는 크기를 확인하세요.');
@@ -1024,6 +1073,7 @@ async function compressPhoto(input){
 }
 async function saveOne(r){
   guard();
+  if(editing?.id===r.id){await fire.updateDoc(fire.doc(cloud,'records',r.id),{...r,updatedAt:fire.serverTimestamp(),updatedBy:activeUser.uid});return;}
   await fire.setDoc(fire.doc(cloud,'records',r.id),{...r,updatedAt:fire.serverTimestamp(),updatedBy:activeUser.uid});
 }
 async function readLegacy(){
@@ -1083,7 +1133,7 @@ function observeUser(user){
     if(current!==epoch)return;
     if(snap.metadata.hasPendingWrites)return;
     if(snap.metadata.fromCache){
-      onlineReady=false;
+      onlineReady=false;updateRecordActionStates();
       if(authorized){$('add').disabled=true;$('saveRecord').disabled=true;setSync('오프라인 상태입니다. 연결 후 변경 사항이 반영됩니다.','error')}
       return;
     }
@@ -1133,7 +1183,7 @@ async function boot(){
     const logout=async()=>{try{await authSDK.signOut(auth)}catch(e){alert(humanError(e))}};
     $('logout').onclick=logout;$('authSignout').onclick=logout;
     authSDK.onAuthStateChanged(auth,observeUser,e=>deny(humanError(e)));
-    window.addEventListener('offline',()=>{onlineReady=false;if(authorized){setSync('오프라인 · 연결 후 다시 저장하세요.','error');$('add').disabled=true;$('saveRecord').disabled=true}});
+    window.addEventListener('offline',()=>{onlineReady=false;updateRecordActionStates();if(authorized){setSync('오프라인 · 연결 후 다시 저장하세요.','error');$('add').disabled=true;$('saveRecord').disabled=true}});
     window.addEventListener('online',()=>{if(authorized&&!onlineReady)setSync('서버 재연결 중…','error')});
   }catch(e){
     $('authError').textContent='Firebase SDK에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.';
@@ -1170,7 +1220,7 @@ function openPhotoRecord(record){
   if(cardEl){const details=cardEl.querySelector('details');if(details)details.open=true;requestAnimationFrame(()=>cardEl.scrollIntoView({block:'nearest'}));}
 }
 function renderAtelier(){
-  if(!authorized)return;
+  if(!authorized)return;renderPlacementBanner();
   const {rs,regionRs}=atelierCurrent();
   $('districtTitle').textContent=selected||'서울';$('districtEnglish').textContent=districtEnglish[selected]||'SEOUL';
   $('crumbRegion').textContent=selected||'서울 전체';$('regionPhrase').textContent='우리 둘이 함께 걸으며\n더 특별해진 '+(selected||'서울')+'의\n데이트 기록들.';
@@ -1180,7 +1230,7 @@ function renderAtelier(){
 }
 function updateConnectionLine(){} // no secondary map or diagonal overlay in the approved layout
 function resetAtelier(){
-  galleryEntries=[];galleryIndex=0;galleryKey='';contactRecordId=null;
+  $('locationPickBanner').hidden=true;galleryEntries=[];galleryIndex=0;galleryKey='';contactRecordId=null;
   $('districtTitle').textContent='서울';$('districtEnglish').textContent='SEOUL';$('crumbRegion').textContent='서울 전체';
   $('regionCount').textContent='기록 0건';$('regionRecent').textContent='첫 기억을 남겨 보세요.';
   $('photoScope').textContent='우리의 기록';$('photoNav').hidden=true;$('photoPosition').textContent='';
@@ -1194,8 +1244,8 @@ $('placeSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDef
 
 // PLACE SEARCH: only explicit queries, no background autocomplete or uploaded record data.
 // Photon permits very occasional searches; the app is intended for two users.
-let galleryEntries=[],galleryIndex=0,galleryKey='',manualAttachId=null,contactRecordId=null;
-let searchFocus=null, searchMarker=null, locationPopup=null, manualPlaceQuery='', photoDraftUrls=[], searchRequest=0, searchController=null, searchBusy=false, searchLast=0, searchRows=[];
+let galleryEntries=[],galleryIndex=0,galleryKey='',manualAttachId=null,contactRecordId=null,viewerRecordId=null,viewerIndex=0;
+let searchFocus=null, searchMarker=null, locationPopup=null, manualPlaceQuery='', photoDraftUrls=[], draftFiles=[], searchRequest=0, searchController=null, searchBusy=false, searchLast=0, searchRows=[];
 const searchCache=new Map();
 const searchEndpoint='https://photon.komoot.io/api/';
 const searchNormalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\s.,·()\-]/g,'');
@@ -1319,7 +1369,7 @@ function renderLocationJournal(target,item){
 function showLocationPopup(item){
  if(!authorized||!item?.point||!map)return;
  locationPopup?.remove();locationPopup=null;
- try{const contents=document.createElement('div');contents.className='location-pop';node('strong',item.place,contents);node('small','이 위치의 추억 '+locationEntries(item).length+'건',contents);const b=node('button','스토리 · 사진 추가',contents);b.type='button';b.disabled=!onlineReady||!names.includes(item.district);b.onclick=e=>{e.stopPropagation();openSearchRecord(item)};locationPopup=new maplibregl.Popup({offset:18,closeButton:true,closeOnClick:false,maxWidth:'245px'}).setLngLat(item.point).setDOMContent(contents).addTo(map)}catch{}
+ try{const contents=document.createElement('div');contents.className='location-pop';node('strong',item.place,contents);const matched=locationEntries(item);node('small','이 위치의 추억 '+matched.length+'건',contents);const current=matched.find(r=>r.id===item.recordId)||matched[0];if(current){node('small',current.date.replaceAll('-','.')+' · '+current.photos.length+'장',contents);addRecordActions(current,contents,false);const show=node('button','기록 자세히 보기',contents);show.type='button';show.onclick=e=>{e.stopPropagation();openPhotoRecord(current)}}const b=node('button','새 방문 기록 추가',contents);b.type='button';b.disabled=!onlineReady||!names.includes(item.district);b.onclick=e=>{e.stopPropagation();openSearchRecord(item)};locationPopup=new maplibregl.Popup({offset:18,closeButton:true,closeOnClick:false,maxWidth:'245px'}).setLngLat(item.point).setDOMContent(contents).addTo(map)}catch{}
  if(innerWidth<=800){$('storyContent').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 }
 function activateRecordPin(r,popup=false){
@@ -1333,21 +1383,60 @@ function beginManualLocation(query){
 function handleManualLocation(e){
  const pt=[e.lngLat.lng,e.lngLat.lat];const f=map.getLayer('gu-fill')&&map.queryRenderedFeatures(e.point,{layers:['gu-fill']})[0];const district=searchDistrict(pt)||f?.properties?.name||'';
  if(!names.includes(district)){status('서울시 자치구 안의 장소를 선택해 주세요. 경계 지도 연결을 확인하세요.');return}
- placing=false;selected=district;point=pt;
+ placing=false;renderPlacementBanner();selected=district;point=pt;
  const query=manualPlaceQuery,attachId=manualAttachId;manualPlaceQuery='';manualAttachId=null;
- if(attachId){const old=records.find(r=>r.id===attachId);if(!old){status('연결할 기록을 찾을 수 없습니다.');return}openRecordEditor(old);if(!$('editor').open)return;point=pt;selected=district;$('district').value=district;$('coord').textContent='선택 좌표: '+pt.map(x=>x.toFixed(5)).join(', ');setMemoryContext({...old,district,point:pt,address:district+' · 직접 지정한 위치'});return}
+ if(attachId){const old=records.find(r=>r.id===attachId);if(!old){status('연결할 기록을 찾을 수 없습니다.');return}openRecordEditor(old);if(!$('editor').open)return;point=pt;selected=district;$('district').value=district;if(old.district!==district)$('dong').value='';$('coord').textContent='선택 좌표: '+pt.map(x=>x.toFixed(5)).join(', ');setMemoryContext({...old,district,point:pt,address:district+' · 직접 지정한 위치'});return}
  if(query){searchFocus={type:'manual',place:query,district,dong:'',address:district+' · 직접 지정한 위치',point:pt};searchUpdateMarker();render();openSearchRecord(searchFocus)}else{openRecordEditor();setMemoryContext({place:'지도에서 선택한 위치',district,point:pt,address:district});}
 }
 function setMemoryContext(item){
  const ctx=$('memoryPlaceContext');ctx.replaceChildren();ctx.hidden=!item?.point;
  if(item?.point){node('strong',item.place||'선택한 위치',ctx);node('span',(item.address||[item.district,item.dong].filter(Boolean).join(' '))+' · 지도 좌표 연결됨',ctx)}
 }
-function updatePhotoDraftCount(){const count=retainedPhotos.length+($('photos').files?.length||0);const el=$('photoDraftCount');el.textContent='사진 '+count+' / 6장'+(count>6?' · 6장 이하로 선택해 주세요.':'');el.dataset.over=String(count>6)}
-function resetPhotoDraft(){for(const url of photoDraftUrls)URL.revokeObjectURL(url);photoDraftUrls=[];$('photoDraft').replaceChildren();updatePhotoDraftCount()}
-function renderPhotoDraft(){
- resetPhotoDraft();const root=$('photoDraft');for(const file of [...$('photos').files].slice(0,6)){const fig=node('figure','',root);const im=node('img','',fig);im.alt='선택한 사진 미리보기';const url=URL.createObjectURL(file);photoDraftUrls.push(url);im.src=url;im.onerror=()=>{im.hidden=true};node('figcaption',file.name,fig)}updatePhotoDraftCount();
+function updatePhotoDraftCount(){
+  const count=retainedPhotos.length+draftFiles.length, remaining=photoLimit-count;
+  const el=$('photoDraftCount');el.textContent='사진 '+count+' / '+photoLimit+'장';el.dataset.over=String(count>photoLimit);
+  const picker=$('photos'),add=$('chooseMorePhotos');
+  picker.disabled=busy||remaining<=0;add.disabled=busy||remaining<=0;
+  add.textContent=remaining<=0?'사진 6장 선택 완료':'＋ 사진 추가 ('+remaining+'장 더 선택 가능)';
+  for(const b of document.querySelectorAll('#photoExisting .draft-remove,#photoDraft .draft-remove'))b.disabled=busy;
 }
-$('photos').addEventListener('change',renderPhotoDraft);
+function releaseDraftPreviews(){for(const url of photoDraftUrls)URL.revokeObjectURL(url);photoDraftUrls=[];if($('photoDraft'))$('photoDraft').replaceChildren();}
+function resetPhotoDraft(){releaseDraftPreviews();draftFiles=[];$('photos').value='';$('photoDraftMessage').textContent='';updatePhotoDraftCount();}
+function fileSignature(file){return [file.name,file.size,file.lastModified,file.type].join('|')}
+function ingestPhotoSelection(files){
+  if(busy)return;
+  let added=0,duplicates=0,over=0,invalid=0;
+  const seen=new Set(draftFiles.map(fileSignature));
+  for(const file of files){
+    // Mobile pickers may omit MIME; decoding/format checks also run on save.
+    if(file.type&&!file.type.startsWith('image/')||!file.size||file.size>30*1024*1024){invalid++;continue}
+    const key=fileSignature(file);
+    if(seen.has(key)){duplicates++;continue}
+    if(retainedPhotos.length+draftFiles.length>=photoLimit){over++;continue}
+    draftFiles.push(file);seen.add(key);added++;
+  }
+  renderPhotoDraft();
+  const messages=[];
+  if(added)messages.push(added+'장 추가');
+  if(duplicates)messages.push('중복 '+duplicates+'장 제외');
+  if(over)messages.push('최대 6장을 초과한 '+over+'장 제외');
+  if(invalid)messages.push('이미지 형식 또는 30MB 제한에 맞지 않는 '+invalid+'장 제외');
+  $('photoDraftMessage').textContent=messages.join(' · ');
+}
+function renderPhotoDraft(){
+  releaseDraftPreviews();
+  const root=$('photoDraft');
+  draftFiles.forEach((file,i)=>{
+    const fig=node('figure','',root);const im=node('img','',fig);im.alt='추가할 사진 '+(i+1);const url=URL.createObjectURL(file);photoDraftUrls.push(url);im.src=url;
+    im.onerror=()=>{im.hidden=true;fig.classList.add('preview-error');fig.title='선택한 사진 미리보기를 읽을 수 없습니다. 저장 시 변환을 시도합니다.'};
+    node('figcaption',file.name||'새 사진 '+(i+1),fig);
+    const b=node('button','×',fig);b.type='button';b.className='draft-remove';b.setAttribute('aria-label','추가 사진 '+(i+1)+' 제거');
+    b.onclick=()=>{if(busy)return;draftFiles.splice(i,1);renderPhotoDraft();$('photoDraftMessage').textContent='선택한 사진을 제거했습니다.'};
+  });
+  updatePhotoDraftCount();
+}
+$('chooseMorePhotos').onclick=()=>{if(!busy&&retainedPhotos.length+draftFiles.length<photoLimit)$('photos').click()};
+$('photos').addEventListener('change',()=>{const files=[...($('photos').files||[])];$('photos').value='';ingestPhotoSelection(files)});
 $('editor').addEventListener('close',()=>{resetPhotoDraft();setMemoryContext(null)});
 $('searchManual').onclick=()=>beginManualLocation($('placeSearch').value.trim());
 
@@ -1376,7 +1465,7 @@ function renderArchiveGallery(rs,regionRs){
     const b=node('button','',root);b.type='button';b.className='contact-card'+(r.id===contactRecordId?' selected':'');
     b.dataset.id=r.id;b.setAttribute('aria-pressed',String(r.id===contactRecordId));b.setAttribute('aria-label',r.place+' 기록 선택');
     const thumb=node('div','',b);thumb.className='contact-thumb';
-    if(r.photos.length){const im=node('img','',thumb);im.src=r.photos[0];im.alt=r.place+'의 실제 기록 사진';im.loading='lazy';if(r.photos.length>1)node('span','+'+(r.photos.length-1),thumb).className='photo-badge'}
+    if(r.photos.length){const im=node('img','',thumb);im.src=r.photos[0];im.alt=r.place+'의 실제 기록 사진';im.loading='lazy';node('span',r.photos.length+'장',thumb).className='photo-badge'}
     else{node('span','사진 없음',thumb).className='no-photo';}
     node('time',r.date.replaceAll('-','.'),b);node('strong',r.place,b);
     if(!r.point)node('small','위치 미등록',b);
@@ -1393,7 +1482,8 @@ function paintArchiveStory(r){
     node('h3',r.place,root);
     const meta=node('div',r.date.replaceAll('-','.')+(r.time?' · '+r.time:'')+' · '+r.category,root);meta.className='story-meta';
     const p=node('p',r.memo||'아직 이야기가 없습니다.',root);p.className='story-copy';
-    const b=node('button','이 기록 자세히 보기  →',root);b.type='button';b.className='story-open';b.onclick=()=>openPhotoRecord(r);
+    if(r.photos.length){const head=node('div','사진 '+r.photos.length+'장',root);head.className='story-photo-count';const thumbs=node('div','',root);thumbs.className='story-thumbs';r.photos.forEach((src,i)=>{const b=node('button','',thumbs);b.type='button';b.setAttribute('aria-label','사진 '+(i+1)+' 크게 보기');const im=node('img','',b);im.src=src;im.alt=r.place+' 사진 '+(i+1);im.loading='lazy';b.onclick=()=>openPhotoViewer(r,i)});}
+    const b=node('button','이 기록 자세히 보기  →',root);b.type='button';b.className='story-open';b.onclick=()=>openPhotoRecord(r);addRecordActions(r,root);
   }else if(searchFocus){
     node('h3',searchFocus.place,root);
     node('p',searchFocus.address||'아직 이 장소에 남긴 기억이 없어요.',root).className='story-copy';
@@ -1427,8 +1517,8 @@ function renderFilterSummary(){
  if(active){const total=records.filter(r=>r.point).length,visible=filtered().filter(r=>r.point).length;$('filterNotice').textContent='지도 필터: '+[category,date].filter(Boolean).join(' · ')+' · 지도에 '+visible+'/'+total+'개 표시. 추억 기록과 사진은 전체 표시됩니다.';}
 }
 function beginAttachRecordLocation(r){
- if(!authorized||!onlineReady||!map){alert('지도와 서버 연결을 확인하세요.');return}
- closeSearch(false);show('map');selected=r.district;manualAttachId=r.id;placing=true;const b=districtBounds(r.district);if(b)map.fitBounds(b,{padding:35,maxZoom:13,duration:searchDur()});status(r.place+'의 실제 위치를 지도에서 클릭한 뒤 저장해 주세요.');render();
+ if(!authorized||!onlineReady||!map||busy){alert('지도와 서버 연결을 확인하세요.');return}
+ if(!records.some(v=>v.id===r.id))return;closeSearch(false);show('map');selected=r.district;manualAttachId=r.id;placing=true;const b=districtBounds(r.district);if(b)map.fitBounds(b,{padding:35,maxZoom:13,duration:searchDur()});status(r.place+'의 실제 위치를 지도에서 클릭한 뒤 저장해 주세요.');render();
 }
 $('photoPrev').onclick=()=>stepContact(-1);
 $('photoNext').onclick=()=>stepContact(1);
@@ -1464,5 +1554,60 @@ function styleArchiveMap(){
    }catch{}
  }
 }
+
+
+function updateRecordActionStates(){for(const b of document.querySelectorAll('.record-actions button'))b.disabled=!authorized||!onlineReady||busy;}
+function addRecordActions(r,target,includeLocation=true){
+  const bar=node('div','',target);bar.className='record-actions';
+  const edit=node('button','수정',bar);edit.type='button';edit.disabled=!onlineReady||busy;edit.setAttribute('aria-label',r.place+' '+r.date+' 기록 수정');
+  edit.onclick=e=>{e.stopPropagation();const live=records.find(v=>v.id===r.id);if(!live){alert('이미 삭제된 기록입니다.');render();return}openRecordEditor(live)};
+  if(includeLocation){const move=node('button',r.point?'위치 변경':'위치 연결',bar);move.type='button';move.disabled=!onlineReady||busy;move.onclick=e=>{e.stopPropagation();const live=records.find(v=>v.id===r.id);if(live)beginAttachRecordLocation(live)}}
+  const del=node('button','삭제',bar);del.type='button';del.className='record-delete';del.disabled=!onlineReady||busy;del.setAttribute('aria-label',r.place+' '+r.date+' 기록 삭제');
+  del.onclick=e=>{e.stopPropagation();deleteRecord(r.id)};
+}
+async function deleteRecord(id){
+  if(!authorized||!onlineReady||busy){alert('로그인 및 서버 연결을 확인하세요.');return}
+  const r=records.find(v=>v.id===id);if(!r){render();return}
+  if(!confirm(r.place+' · '+r.date+' 기록(사진 '+r.photos.length+'장 포함)을 삭제할까요?\n두 사람의 모든 기기에서 삭제되며 되돌릴 수 없습니다.'))return;
+  const session=epoch;
+  try{
+    await mutation(()=>fire.deleteDoc(fire.doc(cloud,'records',id)));
+    if(session!==epoch||!authorized)return;
+    records=records.filter(v=>v.id!==id);
+    if(viewerRecordId===id)closePhotoViewer();
+    if(searchFocus?.recordId===id||contactRecordId===id){
+      const remaining=searchFocus?locationEntries(searchFocus):[];
+      closeSearch(false);contactRecordId=null;
+      if(remaining.length){searchFocus=locationFromRecord(remaining[0]);contactRecordId=remaining[0].id;searchUpdateMarker()}
+    }
+    if($('archiveDetailDialog').open)$('archiveDetailDialog').close();
+    render();setSync('기록 및 사진 삭제 완료');
+  }catch(e){alert(humanError(e))}
+}
+function renderPlacementBanner(){
+  $('locationPickBanner').hidden=!placing;
+  if(placing){const r=records.find(v=>v.id===manualAttachId);$('locationPickText').textContent=r?r.place+'의 새 위치를 지도에서 선택하세요.':'지도에서 기록할 위치를 선택하세요.'}
+}
+$('cancelLocationPick').onclick=()=>{closeSearch(false);render()};
+function closePhotoViewer(){
+  viewerRecordId=null;viewerIndex=0;const image=$('viewerImage');image.removeAttribute('src');if($('photoViewer').open)$('photoViewer').close();
+}
+function renderPhotoViewer(){
+  const r=records.find(v=>v.id===viewerRecordId);if(!authorized||!r||!r.photos.length){closePhotoViewer();return}
+  viewerIndex=Math.max(0,Math.min(viewerIndex,r.photos.length-1));
+  $('viewerTitle').textContent=r.place;$('viewerCount').textContent=(viewerIndex+1)+' / '+r.photos.length;
+  $('viewerImage').src=r.photos[viewerIndex];$('viewerImage').alt=r.place+' 사진 '+(viewerIndex+1);
+  $('viewerPrev').hidden=r.photos.length<2;$('viewerNext').hidden=r.photos.length<2;
+}
+function openPhotoViewer(r,index=0){
+  if(!authorized)return;
+  const live=records.find(v=>v.id===r.id);if(!live?.photos.length)return;
+  viewerRecordId=live.id;viewerIndex=Math.min(live.photos.length-1,Math.max(0,index));
+  renderPhotoViewer();if(!$('photoViewer').open)$('photoViewer').showModal();
+}
+function stepViewer(n){const r=records.find(v=>v.id===viewerRecordId);if(r?.photos.length){viewerIndex=(viewerIndex+n+r.photos.length)%r.photos.length;renderPhotoViewer()}}
+$('viewerClose').onclick=()=>closePhotoViewer();$('viewerPrev').onclick=()=>stepViewer(-1);$('viewerNext').onclick=()=>stepViewer(1);
+$('photoViewer').addEventListener('close',()=>{viewerRecordId=null;viewerIndex=0;$('viewerImage').removeAttribute('src')});
+$('photoViewer').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();stepViewer(-1)}else if(e.key==='ArrowRight'){e.preventDefault();stepViewer(1)}});
 
 boot();</script></body></html>
